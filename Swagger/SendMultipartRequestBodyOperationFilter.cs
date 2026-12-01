@@ -1,12 +1,14 @@
-using Microsoft.OpenApi.Any;
-using Microsoft.OpenApi.Models;
+
+using Microsoft.OpenApi;
+using System.Text.Json.Nodes;
 using Swashbuckle.AspNetCore.SwaggerGen;
 using TopMail.Rest.Controllers;
 
 namespace TopMail.Rest.Swagger;
 
 /// <summary>
-/// Adds explicit multipart/form-data request body documentation for MailController.SendMultipart.
+/// Adds explicit multipart/form-data request body documentation
+/// for MailController.SendMultipart.
 /// This is documentation-only and does not change runtime behavior.
 /// </summary>
 public sealed class SendMultipartRequestBodyOperationFilter : IOperationFilter
@@ -19,7 +21,7 @@ public sealed class SendMultipartRequestBodyOperationFilter : IOperationFilter
         operation.RequestBody = new OpenApiRequestBody
         {
             Required = true,
-            Content =
+            Content = new Dictionary<string, IOpenApiMediaType>
             {
                 ["multipart/form-data"] = new OpenApiMediaType
                 {
@@ -33,14 +35,18 @@ public sealed class SendMultipartRequestBodyOperationFilter : IOperationFilter
     private static bool IsTargetOperation(OperationFilterContext context)
     {
         return context.MethodInfo.DeclaringType == typeof(MailController)
-               && string.Equals(context.MethodInfo.Name, "SendMultipart", StringComparison.Ordinal);
+               && string.Equals(
+                   context.MethodInfo.Name,
+                   "SendMultipart",
+                   StringComparison.Ordinal);
     }
 
     private static OpenApiSchema BuildSchema()
     {
         return new OpenApiSchema
         {
-            Type = "object",
+            Type = JsonSchemaType.Object,
+
             Required = new HashSet<string>
             {
                 "mittente",
@@ -48,70 +54,84 @@ public sealed class SendMultipartRequestBodyOperationFilter : IOperationFilter
                 "oggetto",
                 "testoMail"
             },
-            Properties = new Dictionary<string, OpenApiSchema>(StringComparer.Ordinal)
+
+            Properties = new Dictionary<string, IOpenApiSchema>(
+                StringComparer.Ordinal)
             {
                 ["mittente"] = new OpenApiSchema
                 {
-                    Type = "string",
+                    Type = JsonSchemaType.String,
                     Description = "Mittente richiesto della mail."
                 },
+
                 ["destinatario"] = new OpenApiSchema
                 {
-                    Type = "string",
+                    Type = JsonSchemaType.String,
                     Description = "Destinatari To separati da ',' o ';'."
                 },
+
                 ["cc"] = new OpenApiSchema
                 {
-                    Type = "string",
+                    Type = JsonSchemaType.String,
                     Description = "Destinatari Cc separati da ',' o ';'."
                 },
+
                 ["ccn"] = new OpenApiSchema
                 {
-                    Type = "string",
+                    Type = JsonSchemaType.String,
                     Description = "Destinatari Ccn/Bcc separati da ',' o ';'."
                 },
+
                 ["replyTo"] = new OpenApiSchema
                 {
-                    Type = "string",
+                    Type = JsonSchemaType.String,
                     Description = "Indirizzo reply-to opzionale."
                 },
+
                 ["oggetto"] = new OpenApiSchema
                 {
-                    Type = "string",
+                    Type = JsonSchemaType.String,
                     Description = "Oggetto della mail."
                 },
+
                 ["testoMail"] = new OpenApiSchema
                 {
-                    Type = "string",
+                    Type = JsonSchemaType.String,
                     Description = "Body mail. Per HTML usare Base64 UTF-8 con typeBody=1."
                 },
+
                 ["typeBody"] = new OpenApiSchema
                 {
-                    Type = "string",
+                    Type = JsonSchemaType.String,
                     Description = "Tipo body: 1/true/html per HTML, altrimenti testo."
                 },
+
                 ["inlineCids"] = new OpenApiSchema
                 {
-                    Type = "string",
+                    Type = JsonSchemaType.String,
                     Description = "CID inline separati da ',' o ';' per i file inline."
                 },
+
                 ["files"] = new OpenApiSchema
                 {
-                    Type = "array",
+                    Type = JsonSchemaType.Array,
                     Description = "Allegati standard (ripetere il campo per piu file).",
+
                     Items = new OpenApiSchema
                     {
-                        Type = "string",
+                        Type = JsonSchemaType.String,
                         Format = "binary"
                     }
                 },
+
                 ["inlineFiles"] = new OpenApiSchema
                 {
-                    Type = "array",
+                    Type = JsonSchemaType.Array,
                     Description = "Immagini inline (ripetere il campo per piu file).",
+
                     Items = new OpenApiSchema
                     {
-                        Type = "string",
+                        Type = JsonSchemaType.String,
                         Format = "binary"
                     }
                 }
@@ -119,19 +139,19 @@ public sealed class SendMultipartRequestBodyOperationFilter : IOperationFilter
         };
     }
 
-    private static IOpenApiAny BuildExample()
+    private static JsonNode BuildExample()
     {
-        return new OpenApiObject
+        return new JsonObject
         {
-            ["mittente"] = new OpenApiString("noreply@example.com"),
-            ["destinatario"] = new OpenApiString("user@example.com;user2@example.com"),
-            ["cc"] = new OpenApiString("audit@example.com"),
-            ["ccn"] = new OpenApiString("bcc@example.com"),
-            ["replyTo"] = new OpenApiString("support@example.com"),
-            ["oggetto"] = new OpenApiString("Report giornaliero"),
-            ["testoMail"] = new OpenApiString("PGgxPkNpYW88L2gxPg=="),
-            ["typeBody"] = new OpenApiString("1"),
-            ["inlineCids"] = new OpenApiString("logo01;footer01")
+            ["mittente"] = "noreply@example.com",
+            ["destinatario"] = "user@example.com;user2@example.com",
+            ["cc"] = "audit@example.com",
+            ["ccn"] = "bcc@example.com",
+            ["replyTo"] = "support@example.com",
+            ["oggetto"] = "Report giornaliero",
+            ["testoMail"] = "PGgxPkNpYW88L2gxPg==",
+            ["typeBody"] = "1",
+            ["inlineCids"] = "logo01;footer01"
         };
     }
 }
