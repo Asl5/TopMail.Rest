@@ -1,6 +1,6 @@
 # TopMail.Rest
 
-![.NET](https://img.shields.io/badge/.NET-8-blue)
+![.NET](https://img.shields.io/badge/.NET-10-blue)
 ![CSharp](https://img.shields.io/badge/C%23-12-239120)
 ![API](https://img.shields.io/badge/API-REST-0aa2c0)
 ![Security](https://img.shields.io/badge/security-HMAC%20%2B%20RateLimit-success)
@@ -9,7 +9,7 @@
 ![Logging](https://img.shields.io/badge/logging-File%20%2B%20Structured-4c1)
 ![Platform](https://img.shields.io/badge/platform-ASP.NET%20Core-5C2D91)
 
-API REST .NET 8 per invio email via SMTP OAuth2 (Microsoft 365), con autenticazione HMAC, policy per client, rate limiting e logging su file.
+API REST .NET 10 per invio email via SMTP OAuth2 (Microsoft 365), con autenticazione HMAC, policy per client, rate limiting e logging su file.
 
 ## Panoramica
 
